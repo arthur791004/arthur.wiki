@@ -71,13 +71,28 @@ an object to describe the dom nodes of browser
 
 ## 流程
 <img src="https://cdn-images-1.medium.com/max/800/1*dZtg4-sSt_8FlmFWArAxkA.png" />
+(圖片來源: Reference [1])
+
+### 核心概念
+1. `setState` 或 `ReactDOM.render` 觸發時, 會把 `更新` 放到 `updateQueue` 裡, 等到 browser 有空的時候再來處理
+2. 每次從 `updateQueue` 拿出一個 `更新`, 每個更新都是新的 fiber tree 的 root
+3. 每次 `更新` 都會透過 `workLoop` 根據舊的 fiber tree 產生新的 fiber tree
+   - 每次透過 `performUnitOfWork` 處理一個 fiber node, 並返回下一個要處理的 fiber node
+     - 順序是 `current` -> `child` -> `sibling`
+   - 每個 fiber node 會把 props.children 或是 render function 產生新的 child elements 轉換成 child fibers
+     - 轉換過程中會在每個 fiber node 打上 effectTag, 用來決定如何更新的 UI 上
+     - 同時會把 effect 搜集起來, 以利後續的更新 
+4. 根據 effects list 來將所有 effect 更新到 UI 上
+   - 新增一個 dom
+   - 更新既有的 dom 的 attributes
+   - 移除一個 dom
 
 ### Phases
 整個 reconcile 個過程分為兩個階段
 1. render (asynchronously)
-  - 當觸發 `setState` 或 `ReactDOM.render` 的時候, 找出需要更新到 UI 的部分
+   - 當觸發 `setState` 或 `ReactDOM.render` 的時候, 找出需要更新到 UI 的部分
 2. commit (synchronous)
-  - 將需要的部份實際上更新到 UI 上
+   - 將需要的部份實際上更新到 UI 上
 
 ### scheduleUpdate
 當觸發 `setState` 的時候, 會將要更新的 component 及新的 state 先存起來, 等到 browser 有空的時候再來處理.
@@ -420,5 +435,5 @@ function commitWork(fiber) {
 ## Others
 
 ## References
-- [Didact Fiber: Incremental reconciliation](https://engineering.hexacta.com/didact-fiber-incremental-reconciliation-b2fe028dcaec)
-- [Inside Fiber: in-depth overview of the new reconciliation algorithm in React](https://medium.com/react-in-depth/inside-fiber-in-depth-overview-of-the-new-reconciliation-algorithm-in-react-e1c04700ef6e)
+- [1] [Didact Fiber: Incremental reconciliation](https://engineering.hexacta.com/didact-fiber-incremental-reconciliation-b2fe028dcaec)
+- [2] [Inside Fiber: in-depth overview of the new reconciliation algorithm in React](https://medium.com/react-in-depth/inside-fiber-in-depth-overview-of-the-new-reconciliation-algorithm-in-react-e1c04700ef6e)
