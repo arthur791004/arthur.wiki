@@ -1,9 +1,12 @@
 # React Fiber
 
 ## 思考
-- 如何透過 React.createElement 轉換成 virtual dom
+- 如何透過 React.createElement 轉換成 react elements object ? (React.createElement)
 - 如何讓 traverse react fiber tree 的過程是可以暫停的？ (performUnitOfWork)
 - 如何處理 reconcile？ (beginWork)
+- 如何 batch 處理 setState ?
+- 如何處理 class component 的 life cycles ?
+- 如何處理 hooks ?
 
 ## 預備知識
 ### React Element
