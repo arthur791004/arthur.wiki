@@ -77,7 +77,7 @@ enhancer({
 });
 ```
 
-### render middle ware
+### render middleware
 Maybe we could compose components just like express-middleware ?
 ```js
 const withDelay = (props, next) => {
