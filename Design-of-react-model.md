@@ -60,7 +60,9 @@ enhancer({
   // list of functions running at componentDidMount, componentDidUpdate
   // return cleanup function running at componentWillUnmount
   effects: [
-    ({ todos }) => todos.getTodos(),
+    ({ todos }) => {
+      todos.getTodos()
+    },
   ],
   render: () => {
     const { todos } = this.props;
