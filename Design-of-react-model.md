@@ -76,3 +76,16 @@ enhancer({
   };
 });
 ```
+
+### render middle ware
+Maybe we could compose components just like express-middleware ?
+```js
+const withDelay = (props, next) => {
+  if (isLoading) {
+    return null;
+  }
+
+  next(props);
+}
+
+```
