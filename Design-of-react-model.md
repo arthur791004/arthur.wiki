@@ -14,7 +14,7 @@ const modelLoaders = {
 const initialModels = ['todos'];
 
 render(() => (
-  <StoresProvider modelLoaders={} initialModels={}>
+  <StoresProvider modelLoaders={modelLoaders} initialModels={initialModels}>
     <App />
   </StoresProvider>
 ));
